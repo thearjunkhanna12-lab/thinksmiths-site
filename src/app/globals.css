@@ -1,0 +1,292 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   ThinkSmiths design system
+   Palette lifted directly from the existing ThinkSmiths Lab build so the
+   main site and the Lab read as one product:
+     forge   #13151C   ink / headings
+     iron    #2D3748   body text
+     catalyst#4EA14A   primary green
+     circuit #1E7D36   deep green
+     spark   #F59E0B   accent / highlight
+     mist    #F6F8F5   page background
+   Typeface: Inter, as in the Lab.
+   ========================================================================== */
+
+@theme {
+  /* --- Named brand colours (same names the Lab uses) ------------------- */
+  --color-forge: #13151c;
+  --color-iron: #2d3748;
+  --color-catalyst: #4ea14a;
+  --color-circuit: #1e7d36;
+  --color-spark: #f59e0b;
+  --color-mist: #f6f8f5;
+
+  /* --- Brand scale, built around catalyst ------------------------------ */
+  --color-brand-50: #f0f7ef;
+  --color-brand-100: #dceeda;
+  --color-brand-200: #badcb6;
+  --color-brand-300: #8fc68b;
+  --color-brand-400: #6db368;
+  --color-brand-500: #4ea14a; /* catalyst */
+  --color-brand-600: #3f8b3d;
+  --color-brand-700: #1e7d36; /* circuit */
+  --color-brand-800: #196530;
+  --color-brand-900: #124b25;
+  --color-brand-950: #0a2e17;
+
+  /* --- Ink scale ------------------------------------------------------
+     Deliberately ordered light -> dark as the number goes DOWN, so
+     `ink-1000` is the page surface and `ink-50` is the darkest text.
+     Contrast on mist: ink-600 ≈ 4.6:1, ink-400 ≈ 7.9:1, ink-50 ≈ 16.4:1.
+     -------------------------------------------------------------------- */
+  --color-ink-1000: #f6f8f5; /* mist — page background */
+  --color-ink-950: #ffffff; /* cards, raised surfaces */
+  --color-ink-900: #edf1ea; /* subtle fills, hover, skeletons */
+  --color-ink-850: #e6ece3;
+  --color-ink-800: #dfe6db; /* hairline borders, track fills */
+  --color-ink-700: #c7d2c2; /* input borders */
+  --color-ink-600: #737f70; /* smallest muted text (AA on mist) */
+  --color-ink-500: #5f6b5c; /* labels */
+  --color-ink-400: #4e5a4b; /* muted body */
+  --color-ink-300: #3a453a; /* body text */
+  --color-ink-200: #2d3748; /* iron — strong body */
+  --color-ink-100: #1e2530;
+  --color-ink-50: #13151c; /* forge — headings */
+
+  /* --- Technical accent (diagrams, code, Lab meta) --------------------- */
+  --color-blueprint-300: #3b82f6;
+  --color-blueprint-400: #2563eb;
+  --color-blueprint-500: #1d4ed8;
+  --color-blueprint-600: #1e40af;
+
+  /* --- Signal ---------------------------------------------------------- */
+  --color-signal-amber: #b45309;
+  --color-signal-rose: #be123c;
+  --color-signal-violet: #6d28d9;
+
+  /* --- Type ------------------------------------------------------------ */
+  --font-sans: var(--font-inter), Inter, ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  --font-display: var(--font-inter), Inter, ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", monospace;
+
+  --text-display-sm: 2.25rem;
+  --text-display-sm--line-height: 1.1;
+  --text-display-sm--letter-spacing: -0.022em;
+  --text-display-sm--font-weight: 700;
+
+  --text-display-md: 3rem;
+  --text-display-md--line-height: 1.06;
+  --text-display-md--letter-spacing: -0.026em;
+  --text-display-md--font-weight: 700;
+
+  --text-display-lg: 3.75rem;
+  --text-display-lg--line-height: 1.02;
+  --text-display-lg--letter-spacing: -0.03em;
+  --text-display-lg--font-weight: 800;
+
+  --text-display-xl: 5rem;
+  --text-display-xl--line-height: 0.98;
+  --text-display-xl--letter-spacing: -0.034em;
+  --text-display-xl--font-weight: 800;
+
+  --text-label: 0.6875rem;
+  --text-label--line-height: 1;
+  --text-label--letter-spacing: 0.13em;
+  --text-label--font-weight: 700;
+
+  /* --- Motion ---------------------------------------------------------- */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --animate-fade-up: fade-up 0.7s var(--ease-out-expo) both;
+  --animate-fade-in: fade-in 0.5s var(--ease-out-expo) both;
+  --animate-scale-in: scale-in 0.5s var(--ease-out-expo) both;
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-draw: draw 1.6s var(--ease-out-expo) forwards;
+  --animate-pulse-ring: pulse-ring 2.4s var(--ease-out-expo) infinite;
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(1.25rem); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes scale-in {
+    from { opacity: 0; transform: scale(0.96); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes draw {
+    to { stroke-dashoffset: 0; }
+  }
+  @keyframes pulse-ring {
+    0% { transform: scale(0.9); opacity: 0.6; }
+    70% { transform: scale(1.6); opacity: 0; }
+    100% { opacity: 0; }
+  }
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
+@layer base {
+  :root {
+    --surface: var(--color-mist);
+    --surface-raised: #ffffff;
+    --hairline: color-mix(in oklab, var(--color-iron) 13%, transparent);
+    --hairline-strong: color-mix(in oklab, var(--color-iron) 22%, transparent);
+    /* The Lab's signature dot field */
+    --dot: color-mix(in oklab, var(--color-catalyst) 22%, transparent);
+  }
+
+  * {
+    border-color: var(--hairline);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--surface);
+    color: var(--color-ink-300);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-synthesis: none;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    color: var(--color-ink-50);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Matches the Lab's focus treatment exactly */
+  :focus-visible {
+    outline: 3px solid rgb(78 161 74 / 0.45);
+    outline-offset: 3px;
+    border-radius: 0.25rem;
+  }
+
+  ::selection {
+    background: rgb(78 161 74 / 0.22);
+    color: var(--color-forge);
+  }
+
+  /* Lab rule: every tap target is at least 44px tall */
+  button:not(.sr-only) {
+    min-height: 44px;
+  }
+
+  input, textarea, select {
+    color-scheme: light;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ==========================================================================
+   Utilities
+   ========================================================================== */
+
+@utility container-page {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  max-width: 80rem;
+
+  @media (width >= 48rem) {
+    padding-inline: 2rem;
+  }
+}
+
+@utility container-prose {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  max-width: 46rem;
+}
+
+/* The Lab's dot field, reused as the site's signature texture */
+@utility bg-grid {
+  background-image: radial-gradient(circle at 1px 1px, var(--dot) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+
+@utility bg-grid-fine {
+  background-image: radial-gradient(circle at 1px 1px, var(--dot) 1px, transparent 0);
+  background-size: 12px 12px;
+}
+
+@utility mask-fade-edges {
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, #000 40%, transparent 100%);
+}
+
+@utility mask-fade-b {
+  mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+}
+
+@utility text-label {
+  font-family: var(--font-sans);
+  font-size: var(--text-label);
+  letter-spacing: var(--text-label--letter-spacing);
+  font-weight: var(--text-label--font-weight);
+  text-transform: uppercase;
+}
+
+@utility glow-brand {
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--color-catalyst) 28%, transparent),
+    0 14px 40px rgb(19 21 28 / 0.12);
+}
+
+/* White card on mist, with the Lab's soft lift shadow */
+@utility surface-card {
+  background-color: #ffffff;
+  border: 1px solid var(--hairline);
+  box-shadow: 0 8px 24px rgb(45 55 72 / 0.06);
+}
+
+@utility shadow-lift {
+  box-shadow: 0 14px 40px rgb(19 21 28 / 0.12);
+}
+
+@utility tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+@utility reveal {
+  opacity: 0;
+  transform: translateY(1.25rem);
+  transition:
+    opacity 0.7s var(--ease-out-expo),
+    transform 0.7s var(--ease-out-expo);
+}
+
+@utility reveal-in {
+  opacity: 1;
+  transform: none;
+}
